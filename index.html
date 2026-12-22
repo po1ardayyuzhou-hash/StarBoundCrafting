@@ -1421,9 +1421,11 @@ footer b{color:var(--txt2);font-weight:600}
 .ia-console .searchbox>input{flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;color:var(--txt);font-size:13.5px;padding:0 10px}
 .ia-console .searchbox>input::placeholder{color:var(--mut)}
 .ia-console .pchips{display:flex;gap:6px;flex-wrap:wrap}
-.ia-console .filterrow{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
-.ia-console .filterrow::-webkit-scrollbar{display:none}
-.ia-console .filterrow .pchips{flex-wrap:nowrap;flex:0 0 auto}
+/* 仅模组三栏的单行标签条允许横向滚动；物品页筛选行必须保持 overflow 可见，否则下拉面板会被裁掉 */
+#eview .filterrow,#stview .filterrow,#fview .filterrow{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+#eview .filterrow::-webkit-scrollbar,#stview .filterrow::-webkit-scrollbar,#fview .filterrow::-webkit-scrollbar{display:none}
+#eview .filterrow .pchips,#stview .filterrow .pchips,#fview .filterrow .pchips{flex-wrap:nowrap;flex:0 0 auto}
+#lview .filterrow{flex-wrap:wrap;overflow:visible;padding-bottom:0}
 .ia-console .pchip{height:29px;padding:0 10px;border-radius:7px;font-size:11.5px;background:var(--bg);border-color:var(--line);color:var(--txt2);gap:5px}
 .ia-console .pchip:hover{border-color:rgba(81,216,232,.5);color:var(--txt);background:var(--accent-soft)}
 .ia-console .pchip.on{border-color:rgba(81,216,232,.55);color:var(--accent);background:var(--accent-soft);font-weight:650}
